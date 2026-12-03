@@ -8,7 +8,7 @@
     "build": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate-schema": "node --experimental-strip-types scripts/validate-schema.ts"
+    "validate-schema": "vitest run tests/specs/schema.spec.ts"
   },
   "engines": {
     "node": ">=22.13"
