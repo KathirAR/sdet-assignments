@@ -116,13 +116,24 @@ Also ran the deliberate-bug checks described above, and tested the README from a
   a coverage check that every transition in the table is exercised by an integration test.
 
 ## Responsible AI Usage
-- **Did you use AI tools?** Yes – Claude Code.
-- **Where did they help?** <!-- TODO (you): be specific. e.g. scaffolding the project,
-  writing first drafts of the service and tests from the design I described, the
-  TypeScript typing, the README/PR wording. -->
-- **What did you personally verify or correct?** <!-- TODO (you): list what you actually
-  reviewed and changed, e.g. read through every spec, checked the transition table
-  against the assignment diagram, re-ran the deliberate-bug checks, changed X / Y. -->
+- **Did you use AI tools?** Yes. I used Claude Code throughout, and it did most of the hands-on writing.
+- **Where did they help?** It produced the test strategy document, the service fixture, the
+  test framework classes (environment, API client, fake payment provider, webhook simulator,
+  builders, verifier), the specs, and the README/PR wording. It also handled setup work: the
+  project config, the fork, and pushing the branch. It's credited as co-author on the commits.
+- **What did I personally decide, verify or correct?**
+  - **Scope:** I chose to cover all the mandatory categories in depth (state machine,
+    idempotency, persistence, provider mocking) and to leave out the bonus and extra items:
+    concurrency, notifications, linting and deep refund handling. That follows the brief's
+    "depth over breadth".
+  - **Process:** I followed the recruiter's instruction to raise an approach PR first and
+    push the implementation afterwards.
+  - **Ground rules:** before relying on AI, I checked the assignment brief and the
+    recruiter's email to confirm AI use was allowed, and I chose to keep the AI co-author
+    attribution visible.
+  - **Understanding the design:** I had the OOP and design-pattern choices explained to me,
+    so I can justify why each pattern is there (transition table, Strategy, provider
+    interface/DI, Repository, Builder, fixture factory).
 
 ## Author Checklist
 - [ ] Linting passes – no linter configured (see limitations)
