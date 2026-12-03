@@ -81,9 +81,9 @@ or throws `ProviderTimeoutError`. It's injected through `composeApp({ provider }
   canceled→past_due via `payment.failed`, canceled→(billing) never charged, cancel twice
   (409), past_due→canceled via API (409). The unit spec also checks every (state, trigger)
   pair that isn't in the table throws.
-- **Confidence:** I broke the code on purpose (removed the duplicate check, removed the
-  canceled guard, added `canceled → active` to the table). Each change made specific
-  tests fail, then I reverted it.
+- **Confidence:** during development the code was broken on purpose (duplicate check
+  removed, canceled guard removed, `canceled → active` added to the table). Each change
+  made specific tests fail, and was then reverted.
 
 ## Test Architecture
 `TestEnvironment` (fixture) → `SubscriptionApiClient` (transport) → `FakePaymentProvider`
@@ -101,7 +101,7 @@ npm run build            # tsc --noEmit – passes
 npm test                 # 8 files, 93 tests – pass
 npm run validate-schema  # passes
 ```
-Also ran the deliberate-bug checks described above, and tested the README from a fresh clone.
+The deliberate-bug checks above were run with Claude Code, and the README steps were run from a fresh clone.
 
 ## Known Limitations / Next Steps
 - No concurrency tests (bonus). With SQLite + one process they wouldn't prove much. I'd
